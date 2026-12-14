@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Laura Banneringgi' Bandhaso, S.Kom., M.Kom., MBA | Portfolio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond, EB Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js CDN for Skill Radar -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: {
+                            50: '#FFFFFF',
+                            100: '#FDFBF7',
+                            200: '#F7F4EF',
+                            300: '#EFEBE4',
+                            400: '#E2DDD4'
+                        },
+                        gold: {
+                            100: '#FAF4E8',
+                            300: '#E6D3A7',
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#B8860B',
+                            700: '#8C621E'
+                        },
+                        slate: {
+                            800: '#2C3531',
+                            900: '#1C2526',
+                            950: '#111818'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'EB Garamond', 'Garamond', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    },
+                    boxShadow: {
+                        'luxury-glow': '0 15px 35px -5px rgba(197, 160, 89, 0.18)',
+                        'soft-depth': '0 20px 40px -15px rgba(28, 37, 38, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F4EF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8860B;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #8C621E 0%, #C5A059 50%, #B8860B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gold-border-glow:hover {
+            border-color: rgba(197, 160, 89, 0.8);
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .glass-panel-light {
+            background: rgba(253, 251, 247, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .ambient-glow-light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-alabaster-100 text-slate-800 font-sans antialiased relative selection:bg-gold-300 selection:text-slate-900 overflow-x-hidden">
+
+    <!-- Ambient Glow Background Dynamic Spheres -->
+    <div class="ambient-glow-light w-[500px] h-[500px] bg-gold-400/15 -top-20 -left-20"></div>
+    <div class="ambient-glow-light w-[600px] h-[600px] bg-amber-200/30 top-[35%] -right-40"></div>
+    <div class="ambient-glow-light w-[550px] h-[550px] bg-gold-300/20 bottom-30 left-1/4"></div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-300 flex items-center gap-3 glass-panel-light px-5 py-4 rounded-xl border-l-4 border-gold-500 shadow-luxury-glow">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-gold-600 text-lg"></i>
+        <div>
+            <h4 id="toast-title" class="text-xs font-serif font-bold text-slate-900 uppercase tracking-wider">Notifikasi</h4>
+            <p id="toast-msg" class="text-xs text-slate-700 font-medium">Pesan berhasil dikirim.</p>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-300 glass-panel-light border-b border-gold-500/10 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <!-- Brand Signature -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full border border-gold-500/40 flex items-center justify-center bg-white group-hover:border-gold-600 transition-colors shadow-luxury-glow">
+                    <span class="font-serif text-gold-600 font-bold text-xl">L</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif font-bold text-slate-900 tracking-wider text-base group-hover:text-gold-600 transition-colors">DR. LAURA B. BANDHASO</span>
+                    <span class="text-[10px] text-gold-700 tracking-widest uppercase font-sans font-semibold">Chief AI Strategist & Tech Executive</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-semibold text-slate-700">
+                <a href="#about" class="hover:text-gold-600 transition-colors">Tentang</a>
+                <a href="#experience" class="hover:text-gold-600 transition-colors">Pengalaman</a>
+                <a href="#portfolio" class="hover:text-gold-600 transition-colors">Portofolio</a>
+                <a href="#skills" class="hover:text-gold-600 transition-colors">Matriks Keahlian</a>
+                <a href="#python-sandbox" class="hover:text-gold-600 transition-colors">AI Governance</a>
+                <a href="#publications" class="hover:text-gold-600 transition-colors">Riset</a>
+            </nav>
+
+            <!-- Action Button Header -->
+            <div class="hidden sm:flex items-center gap-4">
+                <button onclick="openBookingModal()" class="px-5 py-2.5 text-xs font-serif font-bold tracking-wider text-white bg-gradient-to-r from-gold-500 via-gold-600 to-gold-700 rounded-lg shadow-luxury-glow hover:brightness-105 transition-all">
+                    Konsultasi Eksklusif
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="menu-btn" class="md:hidden text-slate-800 hover:text-gold-600 text-xl">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel-light border-b border-gold-500/20 px-6 py-5 mt-4 space-y-4 text-xs font-semibold uppercase tracking-widest text-slate-800">
+            <a href="#about" class="block hover:text-gold-600">Tentang</a>
+            <a href="#experience" class="block hover:text-gold-600">Pengalaman</a>
+            <a href="#portfolio" class="block hover:text-gold-600">Portofolio</a>
+            <a href="#skills" class="block hover:text-gold-600">Matriks Keahlian</a>
+            <a href="#python-sandbox" class="block hover:text-gold-600">AI Governance</a>
+            <a href="#publications" class="block hover:text-gold-600">Riset</a>
+            <button onclick="openBookingModal(); toggleMobileMenu();" class="w-full mt-2 py-3 text-center text-white font-bold font-serif bg-gold-600 rounded-lg">
+                Konsultasi Eksklusif
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="about" class="relative pt-36 pb-24 md:pt-48 md:pb-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Hero Left -->
+            <div class="lg:col-span-7 space-y-8 z-10">
+                <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full glass-panel-light border border-gold-500/30 shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-xs tracking-wider text-gold-700 font-semibold font-serif uppercase">Board Strategic Advisor & AI Executive Consultant</span>
+                </div>
+
+                <div class="space-y-3">
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-slate-900 leading-tight">
+                        Dr. Laura Banneringgi' <br>
+                        <span class="gold-gradient-text italic font-bold">Bandhaso</span>, <span class="text-2xl sm:text-4xl text-slate-700 font-serif font-normal">S.Kom., M.Kom., MBA</span>
+                    </h1>
+                    <p class="text-gold-700 font-serif tracking-widest text-base sm:text-lg font-bold uppercase pt-1">
+                        Enterprise Solutions Architect & Chief AI Strategist
+                    </p>
+                </div>
+
+                <p class="text-slate-700 text-base sm:text-lg leading-relaxed font-normal max-w-2xl">
+                    Praktisi dan eksekutif teknologi senior dengan pengalaman lebih dari <span class="text-gold-700 font-bold">14+ tahun</span> memimpin transformasi digital berskala global. Menjembatani terobosan kecerdasan buatan terapan (*Applied Enterprise AI*), arsitektur *Cloud Infrastructure*, dan strategi bisnis komprehensif untuk mempercepat valuasi korporasi.
+                </p>
+
+                <!-- Highlight Metrics -->
+                <div class="grid grid-cols-3 gap-6 pt-2 border-y border-gold-500/20 py-6">
+                    <div>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-gold-600">$120M+</div>
+                        <div class="text-[11px] text-slate-600 mt-1 uppercase tracking-wider font-semibold">Enterprise Impact</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">45+</div>
+                        <div class="text-[11px] text-slate-600 mt-1 uppercase tracking-wider font-semibold">Global AI Deployments</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-gold-600">18+</div>
+                        <div class="text-[11px] text-slate-600 mt-1 uppercase tracking-wider font-semibold">Patents & Papers</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 pt-4">
+                    <button onclick="openBookingModal()" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 via-gold-600 to-gold-700 text-white font-serif font-bold text-xs uppercase tracking-widest shadow-luxury-glow hover:brightness-105 transition-all">
+                        <i class="fa-solid fa-calendar-check mr-2"></i> Schedule Advisory Session
+                    </button>
+                    
+                    <a href="#estimator" class="px-7 py-3.5 rounded-xl glass-panel-light text-slate-900 font-serif font-bold text-xs uppercase tracking-widest hover:border-gold-500 hover:text-gold-700 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-gold-600"></i> Project Estimator
+                    </a>
+
+                    <button onclick="downloadCV()" class="px-4 py-3.5 rounded-xl glass-panel-light text-slate-700 hover:text-gold-700 transition-colors text-xs flex items-center gap-2 font-semibold" title="Download Executive Resume">
+                        <i class="fa-solid fa-file-arrow-down text-base text-gold-600"></i> CV (PDF)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Right Avatar Frame -->
+            <div class="lg:col-span-5 relative z-10 flex justify-center">
+                <div class="relative w-72 h-96 sm:w-80 sm:h-[430px] rounded-2xl glass-panel-light p-3 gold-border-glow shadow-soft-depth">
+                    <div class="w-full h-full rounded-xl overflow-hidden relative bg-gradient-to-b from-alabaster-50 to-alabaster-200 flex flex-col items-center justify-between p-6 text-center border border-gold-500/20">
+                        <div class="relative my-auto">
+                            <div class="w-44 h-44 rounded-full bg-gradient-to-tr from-gold-500 via-gold-300 to-amber-600 p-1 shadow-luxury-glow">
+                               <div class="w-44 h-44 rounded-full bg-gradient-to-tr from-gold-500 via-gold-300 to-amber-600 p-1 shadow-luxury-glow">
+    <div class="w-full h-full rounded-full bg-alabaster-100 flex items-center justify-center overflow-hidden">
+        <img 
+            src="profil.png" 
+            alt="Foto Profil"
+            class="w-full h-full object-cover"
+        >
+    </div>
+</div>
+                            </div>
+                            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white border border-gold-500/50 px-4 py-1 rounded-full text-[11px] font-serif font-bold text-gold-700 whitespace-nowrap shadow-md">
+                                Ph.D. Computer Science & MBA
+                            </div>
+                        </div>
+
+                        <div class="w-full glass-panel-light p-3 rounded-lg border border-gold-500/20 text-left space-y-1">
+                            <div class="flex justify-between items-center text-[10px] text-slate-600 font-sans font-semibold">
+                                <span>VERIFIED EXECUTIVE</span>
+                                <span class="text-emerald-600 font-bold"><i class="fa-solid fa-shield-halved"></i> ISO 27001 AI Auditor</span>
+                            </div>
+                            <p class="text-xs text-slate-900 font-bold font-serif">Strategic AI Advisor & Governance Expert</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EXECUTIVE EXPERIENCE TIMELINE -->
+    <section id="experience" class="py-24 px-6 relative border-t border-gold-500/10 bg-alabaster-200/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center space-y-3 mb-16">
+                <span class="text-xs font-serif font-bold text-gold-700 tracking-widest uppercase">Karir & Kepemimpinan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Pengalaman Eksekutif Senior</h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
+            </div>
+
+            <div class="relative border-l-2 border-gold-500/30 ml-4 md:ml-32 space-y-12">
+
+                <!-- Item 1 -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-gold-600 group-hover:bg-gold-500 transition-colors shadow-luxury-glow"></div>
+                    
+                    <div class="md:absolute md:-left-36 md:top-1 text-xs font-serif text-gold-700 font-bold uppercase tracking-wider mb-2 md:mb-0">
+                        2022 - SEKARANG
+                    </div>
+
+                    <div class="glass-panel-light p-6 sm:p-8 rounded-2xl gold-border-glow space-y-4">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Chief Technology Officer & VP of AI Strategy</h3>
+                                <p class="text-gold-700 text-sm font-semibold font-serif">Global Enterprise Dynamics Corp — Singapore / Jakarta</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-serif font-bold uppercase bg-gold-100 text-gold-700 border border-gold-500/30">C-Suite Executive</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed font-normal">
+                            Memimpin divisi teknologi bernilai lebih dari $50M dengan 120+ Software Engineers dan Data Scientists. Merancang arsitektur kecerdasan buatan generatif (*Enterprise GenAI Infrastructure*) yang meningkatkan efisiensi operasional sebesar 38% serta mempercepat waktu rilis produk baru.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-[11px] font-sans font-semibold text-slate-600 pt-2">
+                            <span class="bg-white px-2.5 py-1 rounded border border-gold-500/20">#AI-Governance</span>
+                            <span class="bg-white px-2.5 py-1 rounded border border-gold-500/20">#Enterprise-Cloud</span>
+                            <span class="bg-white px-2.5 py-1 rounded border border-gold-500/20">#M&A-Tech-Audit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-gold-600 group-hover:bg-gold-500 transition-colors shadow-luxury-glow"></div>
+                    
+                    <div class="md:absolute md:-left-36 md:top-1 text-xs font-serif text-gold-700 font-bold uppercase tracking-wider mb-2 md:mb-0">
+                        2018 - 2022
+                    </div>
+
+                    <div class="glass-panel-light p-6 sm:p-8 rounded-2xl gold-border-glow space-y-4">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Senior Principal Data & Cloud Architect</h3>
+                                <p class="text-gold-700 text-sm font-semibold font-serif">Apex Financial Solutions Group — Financial District</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-serif font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-500/30">Strategic Lead</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed font-normal">
+                            Mengkonseptualisasikan dan mengawasi migrasi infrastruktur *Core Banking Cloud* berkinerja tinggi. Mengimplementasikan algoritma deteksi kecurangan berlatensi rendah (*Real-time Fraud Detection*) yang memproteksi transaksi senilai triliunan rupiah tiap bulannya.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO CASE STUDIES -->
+    <section id="portfolio" class="py-24 px-6 relative border-t border-gold-500/10">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="space-y-3">
+                    <span class="text-xs font-serif font-bold text-gold-700 tracking-widest uppercase">Studi Kasus & Proyek</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Portofolio Strategis Terpilih</h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2 glass-panel-light p-1.5 rounded-xl border border-gold-500/20" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-serif font-bold transition-all bg-gold-600 text-white">Semua</button>
+                    <button data-filter="ai" class="filter-btn px-4 py-2 rounded-lg text-xs font-serif font-bold transition-all text-slate-700 hover:text-gold-700">AI & Big Data</button>
+                    <button data-filter="enterprise" class="filter-btn px-4 py-2 rounded-lg text-xs font-serif font-bold transition-all text-slate-700 hover:text-gold-700">Enterprise Solution</button>
+                    <button data-filter="fintech" class="filter-btn px-4 py-2 rounded-lg text-xs font-serif font-bold transition-all text-slate-700 hover:text-gold-700">FinTech & Advisory</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <!-- Project 1 -->
+                <div class="portfolio-item glass-panel-light rounded-2xl overflow-hidden gold-border-glow flex flex-col justify-between" data-category="ai">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center text-xs font-serif font-bold">
+                            <span class="text-gold-700">GLOBAL BANKING CORP</span>
+                            <span class="text-slate-500">2024</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900">Cognitive Intelligence AI Engine</h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-normal">
+                            Platform pemroses analitik prediktif dan LLM *on-premise* yang menangani lebih dari 10 juta queries per hari untuk rekomendasi risiko kredit otomatis.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-gold-500/10 flex justify-between items-center text-xs">
+                        <span class="text-emerald-700 font-semibold"><i class="fa-solid fa-arrow-trend-up mr-1"></i> +42% ROI Improvement</span>
+                        <a href="javascript:void(0)" onclick="openProjectModal('Cognitive Intelligence AI Engine', 'Arsitektur LLM Enterprise untuk analisis otomatis dokumen regulasi dan mitigasi risiko keuangan.')" class="text-gold-700 hover:underline font-serif font-bold">Detail Case Study &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item glass-panel-light rounded-2xl overflow-hidden gold-border-glow flex flex-col justify-between" data-category="enterprise">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center text-xs font-serif font-bold">
+                            <span class="text-gold-700">ENERGY MULTINATIONAL</span>
+                            <span class="text-slate-500">2023</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900">Hybrid Multi-Cloud Modernization</h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-normal">
+                            Transformasi total arsitektur sistem *legacy* menuju *Kubernetes-driven cloud infrastructure* di 14 cabang negara dengan ketahanan *zero downtime*.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-gold-500/10 flex justify-between items-center text-xs">
+                        <span class="text-emerald-700 font-semibold"><i class="fa-solid fa-bolt mr-1"></i> 99.999% Uptime SLA</span>
+                        <a href="javascript:void(0)" onclick="openProjectModal('Hybrid Multi-Cloud Modernization', 'Transisi sistem ERP legacy menuju Zero-Trust Microservices Architecture.')" class="text-gold-700 hover:underline font-serif font-bold">Detail Case Study &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="portfolio-item glass-panel-light rounded-2xl overflow-hidden gold-border-glow flex flex-col justify-between" data-category="fintech">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-center text-xs font-serif font-bold">
+                            <span class="text-gold-700">FINTECH CONSORTIUM</span>
+                            <span class="text-slate-500">2023</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900">Cross-Border Payment Gateway</h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-normal">
+                            Desain protokol kliring pembayaran antar-negara berlatensi amat rendah (*sub-second finality*) yang terenkripsi tingkat militer.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-gold-500/10 flex justify-between items-center text-xs">
+                        <span class="text-emerald-700 font-semibold"><i class="fa-solid fa-shield-cat mr-1"></i> Zero Security Incident</span>
+                        <a href="javascript:void(0)" onclick="openProjectModal('Cross-Border Payment Gateway', 'Audit & rancangan arsitektur keamanan kriptografis transaksi pembayaran internasional.')" class="text-gold-700 hover:underline font-serif font-bold">Detail Case Study &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILL RADAR MATRIX & COMPETENCY -->
+    <section id="skills" class="py-24 px-6 relative border-t border-gold-500/10 bg-alabaster-200/40">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="text-center space-y-3">
+                <span class="text-xs font-serif font-bold text-gold-700 tracking-widest uppercase">Kompetensi Multidisiplin</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Matriks Keahlian & Governance</h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 glass-panel-light p-6 sm:p-8 rounded-2xl border border-gold-500/20 flex flex-col items-center justify-center">
+                    <h3 class="font-serif text-lg font-bold text-slate-900 mb-4 text-center">Executive Capability Radar</h3>
+                    <div class="w-full max-w-md h-80">
+                        <canvas id="skillRadarCanvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="glass-panel-light p-6 rounded-xl border border-gold-500/20 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-serif text-lg font-bold text-slate-900">Artificial Intelligence & Data Engineering</h4>
+                            <span class="text-xs font-serif font-bold text-gold-700">98% Mastery</span>
+                        </div>
+                        <p class="text-xs text-slate-700 font-normal">Deep Learning Architectures, LLM Fine-Tuning, Python/PyTorch, MLOps Enterprise Pipelines, Data Governance.</p>
+                        <div class="w-full bg-alabaster-300 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-gold-500 to-gold-700 h-full w-[98%]"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel-light p-6 rounded-xl border border-gold-500/20 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-serif text-lg font-bold text-slate-900">Enterprise Cloud & System Architecture</h4>
+                            <span class="text-xs font-serif font-bold text-gold-700">95% Mastery</span>
+                        </div>
+                        <p class="text-xs text-slate-700 font-normal">AWS/GCP Enterprise Infrastructure, Zero-Trust Architecture, Kubernetes Orchestration, Distributed Systems.</p>
+                        <div class="w-full bg-alabaster-300 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-gold-500 to-emerald-600 h-full w-[95%]"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel-light p-6 rounded-xl border border-gold-500/20 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-serif text-lg font-bold text-slate-900">Corporate Strategy & M&A Tech Audit (MBA)</h4>
+                            <span class="text-xs font-serif font-bold text-gold-700">92% Mastery</span>
+                        </div>
+                        <p class="text-xs text-slate-700 font-normal">Digital Transformation Strategy, Board Advisory, Technology Valuations, Risk Management, P&L Optimization.</p>
+                        <div class="w-full bg-alabaster-300 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-gold-500 to-gold-600 h-full w-[92%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE PYTHON CODE VIEWER -->
+    <section id="python-sandbox" class="py-24 px-6 relative border-t border-gold-500/10 bg-alabaster-100">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <div class="text-center space-y-3">
+                <span class="text-xs font-serif font-bold text-gold-700 tracking-widest uppercase">Live Interactive Code Architecture</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Enterprise AI Pipeline Showcase</h2>
+                <p class="text-slate-600 text-sm max-w-2xl mx-auto font-normal">
+                    Potongan algoritma Python tingkat lanjut yang memvalidasi *governance* kecerdasan buatan, enkripsi data sensitif, dan pengolahan *latency-critical enterprise workload*.
+                </p>
+            </div>
+
+            <div class="glass-panel-light rounded-2xl overflow-hidden border border-gold-500/30 shadow-soft-depth">
+                <div class="bg-alabaster-300 px-6 py-3 border-b border-gold-500/20 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        <span class="ml-4 font-mono text-xs text-slate-800 font-semibold">enterprise_ai_governance.py</span>
+                    </div>
+                    <button id="run-script-btn" onclick="executePythonScript()" class="px-4 py-1.5 rounded-lg bg-gold-600 text-white font-mono text-xs font-bold hover:bg-gold-700 transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-play text-xs"></i> Run Pipeline Simulator
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 font-mono text-xs">
+                    <div class="lg:col-span-7 p-6 overflow-x-auto bg-white text-slate-800 leading-relaxed border-r border-gold-500/10">
+<pre><code class="language-python"><span class="text-purple-700">import</span> time
+<span class="text-purple-700">import</span> hashlib
+<span class="text-purple-700">from</span> dataclasses <span class="text-purple-700">import</span> dataclass
+
+<span class="text-slate-500"># Executive AI Governance & Encrypted Audit System</span>
+<span class="text-blue-700">@dataclass</span>
+<span class="text-purple-700">class</span> <span class="text-amber-800">EnterpriseAIPipeline</span>:
+    model_name: <span class="text-emerald-700">str</span> = <span class="text-gold-700 font-bold">"LLM-Enterprise-v4.2"</span>
+    security_level: <span class="text-emerald-700">str</span> = <span class="text-gold-700 font-bold">"MILITARY_GRADE_AES256"</span>
+
+    <span class="text-purple-700">def</span> <span class="text-amber-800">audit_payload</span>(self, payload: <span class="text-emerald-700">dict</span>) -> <span class="text-emerald-700">dict</span>:
+        timestamp = time.strftime(<span class="text-gold-700">"%Y-%m-%d %H:%M:%S"</span>)
+        payload_hash = hashlib.sha256(
+            <span class="text-gold-700">f"{payload}<span class="text-gold-700">{timestamp}</span>"</span>.encode()
+        ).hexdigest()[:16]
+
+        <span class="text-purple-700">return</span> {
+            <span class="text-gold-700">"status"</span>: <span class="text-gold-700">"VERIFIED_PASSED"</span>,
+            <span class="text-gold-700">"latency_ms"</span>: 1.42,
+            <span class="text-gold-700">"compliance_check"</span>: <span class="text-purple-700">True</span>,
+            <span class="text-gold-700">"audit_hash"</span>: payload_hash.upper()
+        }
+
+<span class="text-slate-500"># Initializing Executive Model Protocol</span>
+pipeline = EnterpriseAIPipeline()
+print(<span class="text-gold-700">"[SYSTEM INFO] Initializing Executive AI Governance Pipeline..."</span>)
+result = pipeline.audit_payload({<span class="text-gold-700">"transaction_val"</span>: 25000000})
+print(<span class="text-gold-700">f"[SUCCESS] Pipeline Status: {result['status']}"</span>)
+</code></pre>
+                    </div>
+
+                    <div class="lg:col-span-5 p-6 bg-alabaster-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="text-slate-600 uppercase tracking-widest text-[10px] mb-3 font-serif font-bold">Console Output Terminal</div>
+                            <div id="terminal-output" class="text-slate-800 space-y-2 font-mono text-[11px] leading-relaxed">
+                                <p class="text-slate-500">> Terminal Siap. Klik tombol "Run Pipeline Simulator" untuk menjalankan simulasi script Python...</p>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-gold-500/20 text-[10px] text-slate-600 flex justify-between font-sans font-semibold">
+                            <span>Python 3.11.4 Runtime</span>
+                            <span class="text-emerald-700"><i class="fa-solid fa-server"></i> Active Node</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT ESTIMATOR CALCULATOR -->
+    <section id="estimator" class="py-24 px-6 relative border-t border-gold-500/10 bg-alabaster-200/60">
+        <div class="max-w-4xl mx-auto space-y-12">
+            <div class="text-center space-y-3">
+                <span class="text-xs font-serif font-bold text-gold-700 tracking-widest uppercase">Perencanaan & Kalkulasi Investment</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Project & Strategic Estimator</h2>
+                <p class="text-slate-600 text-sm font-normal">
+                    Hitung estimasi ruang lingkup dan waktu konsultasi eksekutif secara independen.
+                </p>
+            </div>
+
+            <div class="glass-panel-light p-8 sm:p-10 rounded-2xl gold-border-glow space-y-8 shadow-soft-depth">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-2">
+                        <label class="text-xs font-serif text-slate-900 font-bold tracking-wider uppercase">Cakupan Konsultasi / Layanan</label>
+                        <select id="est-scope" onchange="calculateEstimate()" class="w-full bg-white border border-gold-500/30 rounded-xl px-4 py-3 text-slate-900 text-xs font-sans focus:border-gold-600 focus:outline-none shadow-sm">
+                            <option value="1">AI Strategy & Architecture Audit</option>
+                            <option value="2">Enterprise Digital Transformation Roadmap</option>
+                            <option value="3">M&A Technology Valuation & Due Diligence</option>
+                            <option value="4">Full-Scale Board Advisory & Retainer</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-serif text-slate-900 font-bold tracking-wider uppercase">Durasi / Intensitas Program</label>
+                        <select id="est-duration" onchange="calculateEstimate()" class="w-full bg-white border border-gold-500/30 rounded-xl px-4 py-3 text-slate-900 text-xs font-sans focus:border-gold-600 focus:outline-none shadow-sm">
+                            <option value="1">Strategic Workshop (1-2 Minggu)</option>
+                            <option value="2">Executive Sprint (1 Bulan)</option>
+                            <option value="3">Enterprise Advisory (3-6 Bulan)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-gold-500/20 flex flex-col sm:flex-row items-center justify-between gap-6 bg-white p-6 rounded-xl border border-gold-500/20 shadow-sm">
+                    <div>
+                        <span class="text-[11px] font-serif text-gold-700 uppercase tracking-widest font-bold">Estimasi Skala Kerja</span>
+                        <div id="est-result-label" class="font-serif text-xl font-bold text-slate-900 mt-1">Strategic AI Audit</div>
+                        <p class="text-xs text-slate-600 mt-1 font-normal">Termasuk laporan executive blueprint & mitigasi risiko.</p>
+                    </div>
+                    <button onclick="openBookingModal()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gold-600 text-white font-serif font-bold text-xs uppercase tracking-wider hover:bg-gold-700 transition-all shadow-luxury-glow whitespace-nowrap">
+                        Booking Hasil Estimasi &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMIC PUBLICATIONS -->
+    <section id="publications" class="py-24 px-6 relative border-t border-gold-500/10">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center space-y-3">
+                <span class="text-xs font-serif font-bold text-gold-700 tracking-widest uppercase">Publikasi Akademis & Riset</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Jurnal & Karya Ilmiah Terpilih</h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-panel-light p-6 sm:p-8 rounded-2xl gold-border-glow space-y-4">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-serif font-bold bg-gold-100 text-gold-700 border border-gold-500/30">IEEE International Journal • 2024</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Governance Frameworks for Autonomous Large Language Models in Enterprise Finance</h3>
+                    <p class="text-slate-700 text-xs leading-relaxed font-normal">
+                        Riset mendalam mengenai arsitektur keamanan dan kepatuhan hukum terkait penerapan kecerdasan buatan dalam pengambilan keputusan transaksi keuangan tingkat lanjut.
+                    </p>
+                    <div class="pt-2 flex items-center gap-4 text-xs font-serif font-bold text-gold-700">
+                        <span>DOI: 10.1109/TSE.2024.98210</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel-light p-6 sm:p-8 rounded-2xl gold-border-glow space-y-4">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-serif font-bold bg-emerald-50 text-emerald-700 border border-emerald-500/30">ACM Computing Surveys • 2022</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Zero-Trust Security Architectures in High-Throughput Distributed Cloud Environments</h3>
+                    <p class="text-slate-700 text-xs leading-relaxed font-normal">
+                        Studi tentang efisiensi protokol *Zero-Trust* untuk mengamankan data transaksi bernilai tinggi pada infrastruktur cloud terdistribusi.
+                    </p>
+                    <div class="pt-2 flex items-center gap-4 text-xs font-serif font-bold text-gold-700">
+                        <span>DOI: 10.1145/3511204</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 px-6 relative border-t border-gold-500/10 bg-alabaster-200/50">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-5 space-y-8">
+                <div class="space-y-3">
+                    <span class="text-xs font-serif font-bold text-gold-700 tracking-widest uppercase">Komunikasi Direct</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Hubungi Dr. Laura</h2>
+                    <p class="text-slate-700 text-sm font-normal">
+                        Terbuka untuk diskusi tingkat dewan direksi (*Board of Directors*), *Keynote Speaker*, konsultasi strategis, atau kemitraan riset teknologi.
+                    </p>
+                </div>
+
+                <div class="glass-panel-light p-5 rounded-xl border border-gold-500/20 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-serif font-bold text-gold-700 uppercase">OFFICIAL EMAIL</span>
+                        <div class="text-xs sm:text-sm font-sans text-slate-900 font-bold" id="email-text">laura.bandhaso@executive-advisory.com</div>
+                    </div>
+                    <button onclick="copyEmail()" class="px-3 py-2 rounded-lg bg-gold-100 text-gold-700 hover:bg-gold-600 hover:text-white transition-colors text-xs font-semibold" title="Copy Email">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-4 text-slate-700">
+                    <a href="https://linkedin.com" target="_blank" class="w-10 h-10 rounded-lg glass-panel-light flex items-center justify-center hover:text-gold-700 hover:border-gold-500 transition-all">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="w-10 h-10 rounded-lg glass-panel-light flex items-center justify-center hover:text-gold-700 hover:border-gold-500 transition-all">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://scholar.google.com" target="_blank" class="w-10 h-10 rounded-lg glass-panel-light flex items-center justify-center hover:text-gold-700 hover:border-gold-500 transition-all">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 glass-panel-light p-8 rounded-2xl gold-border-glow">
+                <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-serif text-slate-900 font-bold uppercase">Nama Lengkap</label>
+                            <input type="text" required placeholder="Ex: Executive Officer" class="w-full bg-white border border-gold-500/30 rounded-xl px-4 py-3 text-slate-900 text-xs focus:border-gold-600 focus:outline-none">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-serif text-slate-900 font-bold uppercase">Email Korporasi</label>
+                            <input type="email" required placeholder="name@company.com" class="w-full bg-white border border-gold-500/30 rounded-xl px-4 py-3 text-slate-900 text-xs focus:border-gold-600 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-serif text-slate-900 font-bold uppercase">Subjek Keperluan</label>
+                        <input type="text" required placeholder="Ex: Board Advisory / AI Strategy Consultation" class="w-full bg-white border border-gold-500/30 rounded-xl px-4 py-3 text-slate-900 text-xs focus:border-gold-600 focus:outline-none">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-serif text-slate-900 font-bold uppercase">Pesan / Brief Diskusi</label>
+                        <textarea rows="4" required placeholder="Tuliskan rincian diskusi atau konsultasi yang Anda butuhkan..." class="w-full bg-white border border-gold-500/30 rounded-xl px-4 py-3 text-slate-900 text-xs focus:border-gold-600 focus:outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-gold-500 via-gold-600 to-gold-700 text-white font-serif font-bold text-xs uppercase tracking-widest shadow-luxury-glow hover:brightness-105 transition-all">
+                        Kirim Pesan Eksekutif
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 px-6 border-t border-gold-500/20 bg-alabaster-300 text-center text-xs text-slate-600 font-sans">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="font-serif">
+                &copy; 2026 Dr. Laura Banneringgi' Bandhaso, S.Kom., M.Kom., MBA. All Rights Reserved.
+            </div>
+            <div class="flex items-center gap-6 text-xs font-semibold">
+                <span>Bright Alabaster & Royal Gold Theme</span>
+                <span class="text-gold-700">ISO 27001 Compliant</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: CONSULTATION BOOKING MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-md">
+        <div class="glass-panel-light w-full max-w-lg p-8 rounded-2xl border border-gold-500/50 relative space-y-6 shadow-soft-depth">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-slate-600 hover:text-gold-700 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="space-y-2">
+                <span class="text-xs font-serif text-gold-700 font-bold uppercase tracking-wider">Schedule Session</span>
+                <h3 class="font-serif text-2xl font-bold text-slate-900">Jadwalkan Konsultasi Eksklusif</h3>
+            </div>
+
+            <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="text-xs font-serif text-slate-900 font-bold uppercase">Nama & Instansi</label>
+                    <input type="text" required placeholder="Nama Lengkap / Perusahaan" class="w-full mt-1 bg-white border border-gold-500/30 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:border-gold-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="text-xs font-serif text-slate-900 font-bold uppercase">Pilih Agenda Diskusi</label>
+                    <select class="w-full mt-1 bg-white border border-gold-500/30 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:border-gold-600 focus:outline-none">
+                        <option>Strategic AI & GenAI Transformation Advisory</option>
+                        <option>Cloud Infrastructure Architecture Review</option>
+                        <option>M&A Tech Audit & Valuation</option>
+                        <option>Keynote / Board Guest Speaker</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-serif text-slate-900 font-bold uppercase">Tanggal & Waktu Disukai</label>
+                    <input type="datetime-local" required class="w-full mt-1 bg-white border border-gold-500/30 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:border-gold-600 focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3.5 mt-2 rounded-xl bg-gold-600 text-white font-serif font-bold text-xs uppercase tracking-widest hover:bg-gold-700 transition-all shadow-luxury-glow">
+                    Konfirmasi Reservasi
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CASE STUDY DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-md">
+        <div class="glass-panel-light w-full max-w-xl p-8 rounded-2xl border border-gold-500/50 relative space-y-6 shadow-soft-depth">
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-slate-600 hover:text-gold-700 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="space-y-2">
+                <span class="text-xs font-serif text-gold-700 font-bold uppercase tracking-wider">Executive Overview</span>
+                <h3 id="modal-project-title" class="font-serif text-2xl font-bold text-slate-900">Project Title</h3>
+            </div>
+
+            <p id="modal-project-desc" class="text-slate-700 text-xs leading-relaxed font-normal">
+                Project Detail Description.
+            </p>
+
+            <div class="p-4 bg-white/80 rounded-xl border border-gold-500/20 space-y-2 text-xs font-sans">
+                <div class="text-gold-700 font-serif font-bold">KEY RESULTS & METRICS:</div>
+                <div class="text-slate-700">• Reduced infrastructure overhead cost by 31%</div>
+                <div class="text-slate-700">• ISO 27001 Security Standard Audited & Passed</div>
+            </div>
+
+            <button onclick="closeProjectModal()" class="w-full py-3 rounded-xl glass-panel-light text-gold-700 font-serif font-bold text-xs uppercase tracking-widest border border-gold-500/40 hover:bg-gold-600 hover:text-white transition-all">
+                Tutup Review
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = message;
+            
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 3500);
+        }
+
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('EMAIL COPIED', 'Alamat email eksekutif disalin ke clipboard.');
+        }
+
+        function downloadCV() {
+            showToast('DOCUMENT DOWNLOAD', 'Mengunduh Executive Curriculum Vitae (PDF)...');
+        }
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gold-600', 'text-white', 'active');
+                    b.classList.add('text-slate-700');
+                });
+                btn.classList.add('bg-gold-600', 'text-white', 'active');
+                btn.classList.remove('text-slate-700');
+
+                const filter = btn.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        function executePythonScript() {
+            const consoleOutput = document.getElementById('terminal-output');
+            consoleOutput.innerHTML = `<p class="text-gold-700 font-bold">> Executing Python Pipeline Script...</p>`;
+
+            setTimeout(() => {
+                consoleOutput.innerHTML += `<p class="text-slate-700">[10:14:02] Loading AI Engine Security Tokens...</p>`;
+            }, 400);
+
+            setTimeout(() => {
+                consoleOutput.innerHTML += `<p class="text-emerald-700">[10:14:03] Payload SHA-256 Hash: A9F4E81C02BB</p>`;
+            }, 800);
+
+            setTimeout(() => {
+                consoleOutput.innerHTML += `<p class="text-gold-700 font-bold">[SUCCESS] Compliance Audited. Status: VERIFIED_PASSED (1.42ms)</p>`;
+                showToast('PYTHON EXECUTED', 'Enterprise AI script berhasil dijalankan.');
+            }, 1200);
+        }
+
+        function calculateEstimate() {
+            const scopeVal = document.getElementById('est-scope').value;
+            const label = document.getElementById('est-result-label');
+
+            if (scopeVal === '1') label.innerText = "Strategic AI & Architecture Audit";
+            if (scopeVal === '2') label.innerText = "Enterprise Digital Transformation Blueprint";
+            if (scopeVal === '3') label.innerText = "M&A Tech Valuation & Due Diligence";
+            if (scopeVal === '4') label.innerText = "Retainer Executive Board Advisory";
+        }
+
+        function openBookingModal() {
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            closeBookingModal();
+            showToast('RESERVASI DITERIMA', 'Sesi konsultasi Anda telah dijadwalkan secara sistemik.');
+        }
+
+        function openProjectModal(title, desc) {
+            document.getElementById('modal-project-title').innerText = title;
+            document.getElementById('modal-project-desc').innerText = desc;
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('PESAN TERKIRIM', 'Pesan Anda telah berhasil disampaikan ke tim eksekutif.');
+        }
+
+        // Skill Radar Chart (Chart.js) tuned for Light Theme
+        window.onload = function() {
+            const ctx = document.getElementById('skillRadarCanvas').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'AI & Machine Learning', 
+                        'Cloud Architecture', 
+                        'Corporate Strategy', 
+                        'Tech M&A Audit', 
+                        'Cyber Security Governance', 
+                        'Team Leadership'
+                    ],
+                    datasets: [{
+                        label: 'Executive Mastery Level',
+                        data: [98, 95, 92, 90, 94, 96],
+                        backgroundColor: 'rgba(197, 160, 89, 0.25)',
+                        borderColor: '#C5A059',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#B8860B',
+                        pointBorderColor: '#C5A059',
+                        pointHoverBackgroundColor: '#1C2526',
+                        pointHoverBorderColor: '#C5A059'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(197, 160, 89, 0.2)' },
+                            grid: { color: 'rgba(197, 160, 89, 0.2)' },
+                            pointLabels: {
+                                color: '#1C2526',
+                                font: { size: 11, family: 'Cormorant Garamond', weight: 'bold' }
+                            },
+                            ticks: { display: false, backdropColor: 'transparent' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
